@@ -5,6 +5,13 @@
     <title>Register</title>
 </head>
 <body>
+    {% if current_user.is_authenticated %}
+        <nav>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <hr>
+    {% endif %}
+    
     <h2>Register</h2>
 
     <form method="POST" action="">

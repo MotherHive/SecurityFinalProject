@@ -5,6 +5,14 @@
     <title>Orders</title>
 </head>
 <body>
+    {% if current_user.is_authenticated %}
+        <nav>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <hr>
+    {% endif %}
+
+
     <h2>Orders</h2>
 
     {% for order in orders %}

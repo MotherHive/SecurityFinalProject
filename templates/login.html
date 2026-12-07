@@ -5,7 +5,18 @@
     <title>Login</title>
 </head>
 <body>
+    {% if current_user.is_authenticated %}
+        <nav>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <hr>
+    {% endif %}
+
     <h2>Login</h2>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
 
     <form method="POST" action="{{ url_for('login') }}">
         {{ form.hidden_tag() }}

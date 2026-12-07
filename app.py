@@ -3,7 +3,7 @@ import os
 
 load_dotenv()
 
-from flask import Flask, redirect, url_for, render_template, request, abort
+from flask import Flask, redirect, url_for, render_template, request, abort, flash
 from flask_bcrypt import Bcrypt
 from flask_login import login_user, login_required, logout_user, current_user
 from models.users import User
@@ -58,6 +58,8 @@ def login():
             if user and bcrypt.check_password_hash(user.password, form.password.data):
                 login_user(user)
                 return redirect(url_for("dashboard"))
+
+        flash("Invalid username or password.")
 
     return render_template("login.html", form=form)
 

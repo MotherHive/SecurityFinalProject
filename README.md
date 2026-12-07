@@ -12,16 +12,16 @@ TODO
 - [ ] Authentication logging
 - [ ] Logout button
 - [ ] Enforce NIST SP 800-63B 
-- [ ] No direct database access
-- [ ] Safe error handling that does not reveal infrastructure (including password errors)
-- [ ] env.example and env error handling
-- [ ] Output encoding
-- [ ] Database population for USERS, PRODUCTS, ORDERS, ORDERS_ITEMS
-- [ ] Order viewing and editing
-- [ ] Admin locked registration
-- [ ] User table permissions and implementation
-- [ ] Access control layer with multiple enforced roles (ADMIN, WAREHOUSE_STAFF, MANAGER)
-- [ ] Database setup scripts
+- [x] No direct database access
+- [x] Safe error handling that does not reveal infrastructure (including password errors)
+- [x] env.example and env error handling
+- [x] Output encoding
+- [x] Database population for USERS, PRODUCTS, ORDERS, ORDERS_ITEMS
+- [x] Order viewing and editing
+- [x] Admin locked registration
+- [x] User table permissions and implementation
+- [x] Access control layer with multiple enforced roles (ADMIN, WAREHOUSE_STAFF, MANAGER)
+- [x] Database setup scripts
 - [ ] README start-up instructions + Env creation
 
 

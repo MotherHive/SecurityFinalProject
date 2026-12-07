@@ -5,6 +5,13 @@
     <title>Security Final Project</title>
 </head>
 <body>
+    {% if current_user.is_authenticated %}
+        <nav>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <hr>
+    {% endif %}
+
     <p> Hello World! </p>
 
 </body>
