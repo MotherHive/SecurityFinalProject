@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders</title>
+</head>
+<body>
+    <h2>Orders</h2>
+
+    {% for order in orders %}
+        <p>
+            Order #{{ order.id }} |
+            Status: {{ order.status }} |
+            Approved: {{ "Yes" if order.approved else "No" }}
+        </p>
+
+        <ul>
+            {% for item in order.items %}
+                <li>{{ item.product.name }} (x{{ item.quantity }})</li>
+            {% endfor %}
+        </ul>
+
+        {% if current_user.role == "manager" and not order.approved %}
+            <form method="POST">
+                <input type="hidden" name="order_id" value="{{ order.id }}">
+                <button type="submit" name="approve" value="1">Approve</button>
+            </form>
+        {% endif %}
+
+        {% if current_user.role == "warehouse_staff" %}
+            <form method="POST">
+                <input type="hidden" name="order_id" value="{{ order.id }}">
+                <select name="status">
+                    {% for s in ["pending", "processing", "shipped", "delivered", "finished"] %}
+                        <option value="{{ s }}" {% if order.status == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        {% endif %}
+
+        <hr>
+    {% else %}
+        <p>No orders found.</p>
+    {% endfor %}
+</body>
+</html>
