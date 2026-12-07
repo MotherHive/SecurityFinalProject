@@ -34,3 +34,9 @@ ROLES & PERMISSIONS:
 ADMIN -> User creation, User deletion, Role changes, View orders
 WAREHOUSE STAFF -> Change low-level order status, View orders
 MANAGER -> Change all order status (including confirm), view orders
+
+
+Username	    Role	            Password
+alex	        Warehouse Staff	    GroceryDemo-2026!
+sam	            Warehouse Staff	    GroceryDemo-2026!
+jordan	        Manager	            GroceryDemo-2026!

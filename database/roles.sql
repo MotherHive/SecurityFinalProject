@@ -1,7 +1,20 @@
-CREATE ROLE warehouse_staff;
-CREATE ROLE admin LOGIN;
-CREATE ROLE manager;
-CREATE ROLE auth;
+CREATE ROLE warehouse_staff NOLOGIN;
+CREATE ROLE admin NOLOGIN;
+CREATE ROLE manager NOLOGIN;
+CREATE ROLE auth NOLOGIN;
+
+-- Create login accounts
+CREATE ROLE warehouse_app LOGIN;
+GRANT warehouse_staff TO warehouse_app;
+
+CREATE ROLE manager_app LOGIN;
+GRANT manager TO manager_app;
+
+CREATE ROLE admin_app LOGIN;
+GRANT admin TO admin_app;
+
+CREATE ROLE auth_app LOGIN;
+GRANT auth TO auth_app;
 
 
 -- Allow these roles to access the public schema
@@ -24,6 +37,9 @@ TO manager;
 
 -- Admin
 GRANT SELECT, INSERT, UPDATE ON users
+TO admin;
+
+GRANT USAGE ON SEQUENCE public.users_id_seq
 TO admin;
 
 -- Authentication
