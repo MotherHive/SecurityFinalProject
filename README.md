@@ -3,31 +3,63 @@ If you're reading this, I'm going to take the chance to learn a few things with 
 1. Full security testing and knowledge of my application. (Something, I'm not super well-versed in. I have the fundamentals.)
 2. Proper Git workflow including no lazy messages and branches. 
 
+This project uses the suggested Python Flask stack.
+
 
 TODO
+- [x] 3-5 related tables including users table
+- [x] At least one table with restricted access only certain roles can change
+- [x] Fun with this part
+- [x] At least one user-input feature, output page, db writing
 - [x] Using SQLAlchemy query to avoid SQL Injection Attacks
-- [x] Using python-env to avoid secrets and credentials out of source code 
-- [x] Authentication that handles password safely (bcrypt hashing)
-- [x] Input Validation (so far)
-- [ ] Authentication logging
-- [ ] Logout button
-- [ ] Enforce NIST SP 800-63B 
-- [x] No direct database access
-- [x] Safe error handling that does not reveal infrastructure (including password errors)
-- [x] env.example and env error handling
+- [ ] Input validation (order status and password/username)
 - [x] Output encoding
+- [x] No hardcoded credentials (besides test seed scripts)
+- [ ] Github repository secret for database password with GitHub Actions
+- [x] Authentication that handles password safely (bcrypt hashing)
+- [x] Safe error handling that does not reveal infrastructure (including password errors)
+- [x] No direct database exposure
+- [x] Admin locked account creation
+- [ ] Enforce NIST SP 800-63B 
+- [ ] Authentication logging
+- [x] Access control layer with multiple enforced roles (ADMIN, WAREHOUSE_STAFF, MANAGER)
+- [x] Principle of least privilege
+
+
+- [x] Logout button
+- [x] env.example and env error handling
 - [x] Database population for USERS, PRODUCTS, ORDERS, ORDERS_ITEMS
 - [x] Order viewing and editing
-- [x] Admin locked registration
 - [x] User table permissions and implementation
-- [x] Access control layer with multiple enforced roles (ADMIN, WAREHOUSE_STAFF, MANAGER)
 - [x] Database setup scripts
-- [ ] README start-up instructions + Env creation
 
+TESTING (Logs/Screenshots)
+- [ ] Testing with sqlmap and OWASP ZAP
+- [ ] GitLeaks
+- [ ] Bandit
+- [ ] One SQL injection attempt
+- [ ] One auth test for a failed login with generic error
+- [ ] One privilege escalation attempt
+- [ ] Verification the database account is restricted (action outside privileges)
+
+README
+- [ ] Start-up instructions
+- [ ] Required software and versions
+- [ ] Setup scripts
+- [ ] Env setting
+- [ ] Application start
+- [ ] requirements.txt confirmed
+- [ ] AI chat logs and reflection 
 
 
 BONUS
 - [x] CSRF Protection
+- [x] Segregation of duties
+- [ ] Session hardening
+
+SOURCES:
+https://www.youtube.com/watch?v=71EU8gnZqZQ
+https://www.youtube.com/watch?v=ACJk_9rTM1A
 
 
 ROLES & PERMISSIONS:
