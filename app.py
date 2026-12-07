@@ -84,20 +84,25 @@ def orders():
             if not order:
                 abort(404)
 
-            if "approve" in request.form:
-                if current_user.role != "manager":
-                    abort(403)
-                order.approved = True
+            try:
+                if "approve" in request.form:
+                    if current_user.role != "manager":
+                        abort(403)
+                    order.approved = True
 
-            elif "status" in request.form:
-                if current_user.role != "warehouse_staff":
-                    abort(403)
-                order.status = request.form["status"]
+                elif "status" in request.form:
+                    if current_user.role != "warehouse_staff":
+                        abort(403)
+                    order.status = request.form["status"]
 
-            else:
-                abort(400)
+                else:
+                    abort(400)
 
-            session.commit()
+                session.commit()
+            except ValueError as e:
+                session.rollback()
+                flash(str(e))
+
         return redirect(url_for("orders"))
 
     with Session(engine) as session:
@@ -108,7 +113,6 @@ def orders():
         ).all()
 
     return render_template("orders.html", orders=all_orders)
-
 
 @app.route("/users", methods=["GET", "POST"])
 @roles_required("admin")

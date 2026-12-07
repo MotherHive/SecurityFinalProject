@@ -12,6 +12,15 @@
         <hr>
     {% endif %}
 
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li><strong>{{ message }}</strong></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
 
     <h2>Orders</h2>
 
@@ -28,23 +37,23 @@
             {% endfor %}
         </ul>
 
-        {% if current_user.role == "manager" and not order.approved %}
+        {% if current_user.role == "warehouse_staff" and order.next_status %}
             <form method="POST">
                 <input type="hidden" name="order_id" value="{{ order.id }}">
-                <button type="submit" name="approve" value="1">Approve</button>
+                <input type="hidden" name="status" value="{{ order.next_status }}">
+                <button type="submit">Move to {{ order.next_status }}</button>
             </form>
         {% endif %}
 
-        {% if current_user.role == "warehouse_staff" %}
-            <form method="POST">
-                <input type="hidden" name="order_id" value="{{ order.id }}">
-                <select name="status">
-                    {% for s in ["pending", "processing", "shipped", "delivered", "finished"] %}
-                        <option value="{{ s }}" {% if order.status == s %}selected{% endif %}>{{ s }}</option>
-                    {% endfor %}
-                </select>
-                <button type="submit">Update</button>
-            </form>
+        {% if current_user.role == "manager" and not order.approved %}
+            {% if order.status == "finished" %}
+                <form method="POST">
+                    <input type="hidden" name="order_id" value="{{ order.id }}">
+                    <button type="submit" name="approve" value="1">Approve Order</button>
+                </form>
+            {% else %}
+                <p><em>Awaiting warehouse completion before approval.</em></p>
+            {% endif %}
         {% endif %}
 
         <hr>
@@ -52,4 +61,3 @@
         <p>No orders found.</p>
     {% endfor %}
 </body>
-</html>

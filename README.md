@@ -3,16 +3,22 @@ If you're reading this, I'm going to take the chance to learn a few things with 
 1. Full security testing and knowledge of my application. (Something, I'm not super well-versed in. I have the fundamentals.)
 2. Proper Git workflow including no lazy messages and branches. 
 
+STACK:
 This project uses the suggested Python Flask stack.
 
+DISCLAIMER:
+There are some unimplemented pages including for user creation. I ran out of time. All requirements are met though.
+User creation can be perfomed directly through the database outside of the application instead only. 
+It's also not very pretty (no CSS).
 
-TODO
+
+TODO CHECKLIST:
 - [x] 3-5 related tables including users table
 - [x] At least one table with restricted access only certain roles can change
 - [x] Fun with this part
 - [x] At least one user-input feature, output page, db writing
 - [x] Using SQLAlchemy query to avoid SQL Injection Attacks
-- [ ] Input validation (order status and password/username)
+- [x] Input validation (order status)
 - [x] Output encoding
 - [x] No hardcoded credentials (besides test seed scripts)
 - [ ] Github repository secret for database password with GitHub Actions
@@ -20,7 +26,7 @@ TODO
 - [x] Safe error handling that does not reveal infrastructure (including password errors)
 - [x] No direct database exposure
 - [x] Admin locked account creation
-- [ ] Enforce NIST SP 800-63B 
+- [ ] Enforce NIST SP 800-63B and input validation for password/username
 - [ ] Authentication logging
 - [x] Access control layer with multiple enforced roles (ADMIN, WAREHOUSE_STAFF, MANAGER)
 - [x] Principle of least privilege
@@ -57,7 +63,7 @@ BONUS
 - [x] Segregation of duties
 - [ ] Session hardening
 
-SOURCES:
+OTHER SOURCES:
 https://www.youtube.com/watch?v=71EU8gnZqZQ
 https://www.youtube.com/watch?v=ACJk_9rTM1A
 
@@ -67,7 +73,7 @@ ADMIN -> User creation, User deletion, Role changes, View orders
 WAREHOUSE STAFF -> Change low-level order status, View orders
 MANAGER -> Change all order status (including confirm), view orders
 
-
+SEED USERS:
 Username	    Role	            Password
 alex	        Warehouse Staff	    GroceryDemo-2026!
 sam	            Warehouse Staff	    GroceryDemo-2026!
