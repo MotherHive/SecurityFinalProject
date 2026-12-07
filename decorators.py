@@ -1,6 +1,8 @@
 from functools import wraps
 from flask import abort
 from flask_login import current_user, login_required
+from sqlalchemy import text
+from database_connections import auth_engine
 
 def _get_user_role(user_id):
     query = text("SELECT role FROM users WHERE id = :user_id")

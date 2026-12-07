@@ -1,16 +1,18 @@
 from flask_login import UserMixin
-from extensions import db
+from sqlalchemy import String, CheckConstraint
+from sqlalchemy.orm import Mapped, mapped_column
+from models.base import Base
 
-class User(db.Model, UserMixin):
+class User(Base, UserMixin):
     __tablename__ = "users"
 
-    id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(20), unique=True, nullable=False)
-    password = db.Column(db.String(80), nullable=False)
-    role = db.Column(db.String(20), nullable=False)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(String(20), unique=True, nullable=False)
+    password: Mapped[str] = mapped_column(String(80), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
 
     __table_args__ = (
-        db.CheckConstraint(
+        CheckConstraint(
             "role IN ('admin', 'warehouse_staff', 'manager')",
             name="check_user_role"
         ),

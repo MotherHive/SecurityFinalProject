@@ -1,14 +1,17 @@
-from extensions import db
+from decimal import Decimal
+from sqlalchemy import String, Numeric, CheckConstraint
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from models.base import Base
 
-class Product(db.Model):
+class Product(Base):
     __tablename__ = "products"
 
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    price = db.Column(db.Numeric(10, 2), nullable=False)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    price: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
 
-    order_items = db.relationship("OrderItem", back_populates="product")
+    order_items: Mapped[list["OrderItem"]] = relationship(back_populates="product")
 
     __table_args__ = (
-        db.CheckConstraint("price >= 0", name="check_product_price_non_negative"),
+        CheckConstraint("price >= 0", name="check_product_price_non_negative"),
     )
