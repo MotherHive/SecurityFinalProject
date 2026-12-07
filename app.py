@@ -2,6 +2,9 @@ from flask import Flask, redirect, url_for, render_template
 from flask_bcrypt import Bcrypt
 from flask_login import login_user, login_required, logout_user
 from models.users import User
+from models.orders import Order
+from models.orders_items import OrderItem
+from models.products import Product
 from forms import LoginForm, RegisterForm
 from decorators import roles_required
 
