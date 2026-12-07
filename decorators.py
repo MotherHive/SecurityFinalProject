@@ -5,10 +5,10 @@ from sqlalchemy import text
 from database_connections import auth_engine
 
 def _get_user_role(user_id):
-    query = text("SELECT role FROM users WHERE id = :user_id")
-    with auth_engine.connect() as conn:
-        row = conn.execute(query, {"user_id": user_id}).mappings().first()
-    return row["role"] if row else None
+    with Session(auth_engine) as session:
+        return session.scalar(
+            select(User.role).where(User.id == int(user_id))
+        )
 
 def roles_required(*roles):
     def wrapper(fn):
