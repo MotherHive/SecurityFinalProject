@@ -57,7 +57,10 @@ def login():
             )
             if user and bcrypt.check_password_hash(user.password, form.password.data):
                 login_user(user)
-                return redirect(url_for("dashboard"))
+                if current_user.role == "admin":
+                    return redirect(url_for("users"))
+                else: 
+                    return redirect(url_for("orders"))
 
         flash("Invalid username or password.")
 
@@ -68,13 +71,6 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for("login"))
-
-
-@app.route("/dashboard", methods=["GET", "POST"])
-@login_required
-def dashboard():
-    return render_template("dashboard.html")
-
 
 
 @app.route("/orders", methods=["GET", "POST"])
@@ -114,6 +110,11 @@ def orders():
     return render_template("orders.html", orders=all_orders)
 
 
+@app.route("/users", methods=["GET", "POST"])
+@roles_required("admin")
+@login_required
+def users():
+    return render_template("users.html")
 
 @app.route('/register', methods=["GET", "POST"])
 @roles_required("admin")
@@ -128,7 +129,7 @@ def register():
             session.add(new_user)
             session.commit()
             
-        return redirect(url_for("dashboard"))
+        return redirect(url_for("users"))
 
     return render_template("register.html", form=form)
 
