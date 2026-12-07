@@ -1,9 +1,11 @@
 from functools import wraps
 from flask import abort
 from flask_login import current_user, login_required
-from sqlalchemy import text
+
 from database_connections import auth_engine
 from models.users import User
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 def _get_user_role(user_id):
     with Session(auth_engine) as session:
