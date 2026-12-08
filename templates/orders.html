@@ -39,6 +39,7 @@
 
         {% if current_user.role == "warehouse_staff" and order.next_status %}
             <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="order_id" value="{{ order.id }}">
                 <input type="hidden" name="status" value="{{ order.next_status }}">
                 <button type="submit">Move to {{ order.next_status }}</button>
@@ -48,6 +49,7 @@
         {% if current_user.role == "manager" and not order.approved %}
             {% if order.status == "finished" %}
                 <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="order_id" value="{{ order.id }}">
                     <button type="submit" name="approve" value="1">Approve Order</button>
                 </form>

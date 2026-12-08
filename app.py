@@ -3,9 +3,10 @@ import os
 
 load_dotenv()
 
-from flask import Flask, redirect, url_for, render_template, request, abort, flash
+from flask import Flask, redirect, url_for, render_template, request, abort, flash, session
 from flask_bcrypt import Bcrypt
 from flask_login import login_user, login_required, logout_user, current_user
+from flask_wtf.csrf import CSRFProtect
 from models.users import User
 from models.orders import Order
 from models.orders_items import OrderItem
@@ -16,14 +17,24 @@ from database_connections import auth_engine, manager_engine, admin_engine, ware
 from extensions import login_manager
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
-
+from datetime import timedelta
 
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
+app.config.update(
+    SECRET_KEY=os.getenv("SECRET_KEY"),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax", 
+    SESSION_COOKIE_SECURE=True,
+    PERMANENT_SESSION_LIFETIME=timedelta(minutes=30),
+)
 
 login_manager.init_app(app)
+login_manager.session_protection = "strong"
+login_manager.login_view = "login"
 bcrypt = Bcrypt(app)
+
+csrf = CSRFProtect(app)
 
 ROLE_ENGINES = {
     "admin": admin_engine,
@@ -36,6 +47,10 @@ def get_role_engine():
     if not engine:
         raise PermissionError(f"No database engine configured for role: {current_user.role}")
     return engine
+
+@app.before_request
+def make_session_permanent():
+    session.permanent = True
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -51,11 +66,12 @@ def login():
     form = LoginForm()
 
     if form.validate_on_submit():
-        with Session(auth_engine) as session:
-            user = session.scalar(
+        with Session(auth_engine) as db_session:
+            user = db_session.scalar(
                 select(User).where(User.username == form.username.data)
             )
             if user and bcrypt.check_password_hash(user.password, form.password.data):
+                session.clear()
                 login_user(user)
                 if current_user.role == "admin":
                     return redirect(url_for("users"))
@@ -70,6 +86,7 @@ def login():
 @login_required
 def logout():
     logout_user()
+    session.clear()
     return redirect(url_for("login"))
 
 
@@ -79,8 +96,8 @@ def orders():
     engine = get_role_engine()
 
     if request.method == "POST":
-        with Session(engine) as session:
-            order = session.get(Order, int(request.form["order_id"]))
+        with Session(engine) as db_session:
+            order = db_session.get(Order, int(request.form["order_id"]))
             if not order:
                 abort(404)
 
@@ -98,15 +115,15 @@ def orders():
                 else:
                     abort(400)
 
-                session.commit()
+                db_session.commit()
             except ValueError as e:
-                session.rollback()
+                db_session.rollback()
                 flash(str(e))
 
         return redirect(url_for("orders"))
 
-    with Session(engine) as session:
-        all_orders = session.scalars(
+    with Session(engine) as db_session:
+        all_orders = db_session.scalars(
             select(Order)
             .options(selectinload(Order.items).selectinload(OrderItem.product))
             .order_by(Order.created_at.desc())
@@ -129,9 +146,9 @@ def register():
         hashed_password = bcrypt.generate_password_hash(form.password.data).decode("utf-8")
         new_user = User(username=form.username.data, password=hashed_password)
         
-        with Session(admin_engine) as session:
-            session.add(new_user)
-            session.commit()
+        with Session(admin_engine) as db_session:
+            db_session.add(new_user)
+            db_session.commit()
             
         return redirect(url_for("users"))
 

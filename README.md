@@ -61,7 +61,7 @@ README
 BONUS
 - [x] CSRF Protection
 - [x] Segregation of duties
-- [ ] Session hardening
+- [x] Session hardening
 
 OTHER SOURCES:
 https://www.youtube.com/watch?v=71EU8gnZqZQ
