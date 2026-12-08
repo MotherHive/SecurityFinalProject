@@ -21,7 +21,7 @@ TODO CHECKLIST:
 - [x] Input validation (order status)
 - [x] Output encoding
 - [x] No hardcoded credentials (besides test seed scripts)
-- [ ] Github repository secret for database password with GitHub Actions
+- [x] Github repository secret for database password with GitHub Actions
 - [x] Authentication that handles password safely (bcrypt hashing)
 - [x] Safe error handling that does not reveal infrastructure (including password errors)
 - [x] No direct database exposure
