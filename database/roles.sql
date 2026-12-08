@@ -43,5 +43,8 @@ GRANT USAGE ON SEQUENCE public.users_id_seq
 TO admin;
 
 -- Authentication
-GRANT SELECT (id, username, password, role) ON users
+GRANT SELECT (id, username, password, role, failed_login_attempts) ON users
+TO auth;
+
+GRANT UPDATE (failed_login_attempts) ON users
 TO auth;

@@ -42,6 +42,10 @@ bcrypt = Bcrypt(app)
 
 csrf = CSRFProtect(app)
 
+@app.errorhandler(429)
+def too_many_requests(error):
+    return "Too many failed login attempts. Contact an administrator to reset your password.", 429
+
 ROLE_ENGINES = {
     "admin": admin_engine,
     "manager": manager_engine,
@@ -74,9 +78,14 @@ def login():
     if form.validate_on_submit():
         with Session(auth_engine) as db_session:
             user = db_session.scalar(
-                select(User).where(User.username == form.username.data)
+                select(User).where(User.username == form.username.data).with_for_update()
             )
+            if user and user.failed_login_attempts >= 100:
+                abort(429)
+
             if user and bcrypt.check_password_hash(user.password, form.password.data):
+                user.failed_login_attempts = 0
+                db_session.commit()
                 session.clear()
                 login_user(user)
                 log_login_success(user.username, request.remote_addr)
@@ -84,6 +93,10 @@ def login():
                     return redirect(url_for("users"))
                 else: 
                     return redirect(url_for("orders"))
+
+            if user:
+                user.failed_login_attempts += 1
+                db_session.commit()
 
         log_login_failure(form.username.data, request.remote_addr)
         flash("Invalid username or password.")
@@ -166,4 +179,4 @@ def register():
     return render_template("register.html", form=form)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, ssl_context="adhoc")

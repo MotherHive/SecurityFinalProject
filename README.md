@@ -43,21 +43,6 @@ NIST SP 800-63B:
 - [x] passwords between 15 and 64 characters
 - [x] accept all printing ASCII, space character, and Unicode characters
 
-Passwords are normalized to Unicode NFC before length validation and hashing.
-Spaces are preserved. Flask-Bcrypt uses `BCRYPT_HANDLE_LONG_PASSWORDS=True`
-to hash the full UTF-8 password with SHA-256 before bcrypt, supporting up to
-64 Unicode code points without truncation. These controls alone do not establish
-full NIST SP 800-63B compliance.
-
-The demo seed hashes use this configuration. Older hashes, including previously
-created admin accounts, must be migrated or reset before those accounts can log
-in. Changing `database/seed.sql` does not update an existing database; do not rerun
-the entire seed against populated tables. After migrating or resetting existing
-accounts, keep this hashing configuration enabled.
-
-Create the first admin with `python -m scripts.bootstrap` from the project root.
-Run password checks with `python -m unittest discover -s tests`.
-
 TESTING (Logs/Screenshots)
 - [ ] Testing with sqlmap and OWASP ZAP
 - [ ] GitLeaks
