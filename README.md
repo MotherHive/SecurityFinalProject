@@ -143,7 +143,6 @@ Passwords have to match the configured ENV passwords.
 psql -h 127.0.0.1 -U postgres -d security_final -W
 ```
 
-Make sure to write these down for the env.
 ```text
 \password auth_app
 \password warehouse_app

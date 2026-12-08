@@ -14,7 +14,7 @@ def normalize_password(form, field):
 
 
 class RegisterForm(FlaskForm):
-    username = StringField(validators=[InputRequired(), Length(min=4, max=20)], render_kw={"placeholder": "Username"})
+    username = StringField(validators=[InputRequired(), Length(min=3, max=20)], render_kw={"placeholder": "Username"})
 
     password = PasswordField(validators=[InputRequired(), normalize_password, Length(min=15, max=64, message="Password must be between 15 and 64 characters.")], render_kw={"placeholder": "Password", "minlength": False, "maxlength": False})
 
@@ -39,7 +39,7 @@ class RegisterForm(FlaskForm):
 
 
 class LoginForm(FlaskForm):
-    username = StringField(validators=[InputRequired(), Length(min=4, max=20)], render_kw={"placeholder": "Username"})
+    username = StringField(validators=[InputRequired(), Length(min=3, max=20)], render_kw={"placeholder": "Username"})
 
     password = PasswordField(validators=[InputRequired(), normalize_password, Length(min=15, max=64, message="Password must be between 15 and 64 characters.")], render_kw={"placeholder": "Password", "minlength": False, "maxlength": False})
 
