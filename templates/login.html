@@ -27,7 +27,7 @@
 
     {% for field, errors in form.errors.items() %}
         {% for error in errors %}
-            <p style="color: red;">{{ field }}: {{ error }}</p>
+            <p role="alert">{{ field }}: {{ error }}</p>
         {% endfor %}
     {% endfor %}
 

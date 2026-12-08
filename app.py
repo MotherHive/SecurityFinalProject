@@ -17,6 +17,7 @@ from database_connections import auth_engine, manager_engine, admin_engine, ware
 from extensions import login_manager
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
+from werkzeug.serving import WSGIRequestHandler
 from datetime import timedelta
 from auth_logging import (
     log_login_success,
@@ -41,6 +42,22 @@ login_manager.login_view = "login"
 bcrypt = Bcrypt(app)
 
 csrf = CSRFProtect(app)
+
+WSGIRequestHandler.server_version = "Server"
+WSGIRequestHandler.sys_version = ""
+
+# These should fix the OWASP warnings (I hope)
+@app.after_request
+def add_security_headers(response):
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; object-src 'none'; base-uri 'self'; "
+        "frame-ancestors 'none'; form-action 'self'"
+    )
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    if request.is_secure:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return response
 
 @app.errorhandler(429)
 def too_many_requests(error):
