@@ -4,6 +4,9 @@ from wtforms.validators import InputRequired, Length, ValidationError
 from models.users import User
 from unicodedata import normalize
 from security.blocklist import BLOCKED_PASSWORDS
+from database_connections import auth_engine
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 
 def normalize_password(form, field):
@@ -24,9 +27,10 @@ class RegisterForm(FlaskForm):
             )
 
     def validate_username(self, username):
-        existing_user_username = User.query.filter_by(
-            username=username.data
-        ).first()
+        with Session(auth_engine) as db_session:
+            existing_user_username = db_session.scalar(
+                select(User).where(User.username == username.data)
+            )
 
         if existing_user_username:
             raise ValidationError(

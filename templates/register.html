@@ -18,6 +18,9 @@
         {{ form.hidden_tag() }}
         {{ form.username }}
         {{ form.password }}
+        {% for error in form.password.errors %}
+            <p role="alert">{{ error }}</p>
+        {% endfor %}
         {{ form.submit }}
     </form>
 
