@@ -18,7 +18,12 @@ from extensions import login_manager
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 from datetime import timedelta
-
+from auth_logging import (
+    log_login_success,
+    log_login_failure,
+    log_logout,
+    log_access_denied,
+)
 
 app = Flask(__name__)
 app.config.update(
@@ -73,11 +78,13 @@ def login():
             if user and bcrypt.check_password_hash(user.password, form.password.data):
                 session.clear()
                 login_user(user)
+                log_login_success(user.username, request.remote_addr)
                 if current_user.role == "admin":
                     return redirect(url_for("users"))
                 else: 
                     return redirect(url_for("orders"))
 
+        log_login_failure(form.username.data, request.remote_addr)
         flash("Invalid username or password.")
 
     return render_template("login.html", form=form)
@@ -85,6 +92,7 @@ def login():
 @app.route('/logout', methods=["GET", "POST"])
 @login_required
 def logout():
+    log_logout(current_user.username, request.remote_addr)
     logout_user()
     session.clear()
     return redirect(url_for("login"))
@@ -104,11 +112,13 @@ def orders():
             try:
                 if "approve" in request.form:
                     if current_user.role != "manager":
+                        log_access_denied(current_user.username, request.remote_addr)
                         abort(403)
                     order.approved = True
 
                 elif "status" in request.form:
                     if current_user.role != "warehouse_staff":
+                        log_access_denied(current_user.username, request.remote_addr)
                         abort(403)
                     order.status = request.form["status"]
 

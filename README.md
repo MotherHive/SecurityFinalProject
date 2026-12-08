@@ -27,7 +27,7 @@ TODO CHECKLIST:
 - [x] No direct database exposure
 - [x] Admin locked account creation
 - [ ] Enforce NIST SP 800-63B and input validation for password/username
-- [ ] Authentication logging
+- [x] Authentication logging
 - [x] Access control layer with multiple enforced roles (ADMIN, WAREHOUSE_STAFF, MANAGER)
 - [x] Principle of least privilege
 
@@ -50,11 +50,11 @@ TESTING (Logs/Screenshots)
 
 README
 - [ ] Start-up instructions
-- [ ] Required software and versions
+- [x] Required software and versions
 - [ ] Setup scripts
 - [ ] Env setting
 - [ ] Application start
-- [ ] requirements.txt confirmed
+- [x] requirements.txt confirmed
 - [ ] AI chat logs and reflection 
 
 
