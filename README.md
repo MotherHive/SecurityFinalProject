@@ -185,7 +185,9 @@ python -m flask --app app run \
 Open https://localhost:5000
 
 
+
 ## Accounts and Test Logins
+
 Use the below account information to test the program. 
 The admin account needs to be created via the bootstrap script.
 
@@ -194,6 +196,8 @@ The admin account needs to be created via the bootstrap script.
 | alex | Warehouse Staff | GroceryDemo-2026! |
 | sam | Warehouse Staff | GroceryDemo-2026! |
 | jordan | Manager | GroceryDemo-2026! |
+
+
 
 ## Adding Users
 
