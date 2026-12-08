@@ -163,8 +163,6 @@ mkdir -p certs
 mkcert -cert-file certs/localhost.pem \
   -key-file certs/localhost-key.pem \
   localhost 127.0.0.1 ::1
-
-printf '\n/certs/\n' >> .gitignore
 ```
 
 ## Creating an admin account
