@@ -32,6 +32,7 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="Lax", 
     SESSION_COOKIE_SECURE=True,
     PERMANENT_SESSION_LIFETIME=timedelta(minutes=30),
+    BCRYPT_HANDLE_LONG_PASSWORDS=True,
 )
 
 login_manager.init_app(app)

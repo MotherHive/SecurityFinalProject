@@ -22,9 +22,9 @@ $$;
 
 -- Fictional staff members. No Admin is inserted here: use your bootstrap CLI.
 INSERT INTO public.users (username, password, role) VALUES
-    ('alex', '$2b$12$iUAq/LfmdJinWCi285UmF.eV.yGGBBVJhbWRzb0hgKW1tQV9rhw5y', 'warehouse_staff'),
-    ('sam', '$2b$12$prpqYCgz8XgHXYEIs1N6f.Gb5iiqV4o8opFmxnKEZ8ntY4Lz4bcsi', 'warehouse_staff'),
-    ('jordan', '$2b$12$Zc7L7J7mshdardxNNtH0S.rOl97otMgVeLHyZ72qHbtlDviSqzKW.', 'manager');
+    ('alex', '$2b$12$tSr0zx.8KNYgOGgfE3yF4uf8e6z8Z6qPJhtFgvL.1Jk7Sg/zL2Y4O', 'warehouse_staff'),
+    ('sam', '$2b$12$B3gZaBdlImDYWsbLXZi3/uQVunBiyuJrQR01Gv586kyumxG0sanRK', 'warehouse_staff'),
+    ('jordan', '$2b$12$81oQYNs/OQ4guObTE9L5MOxe2jbx3Va0osjdvg9ZJr5/CSUwdNRr2', 'manager');
 
 -- Stable product IDs make the order-items examples easy to follow.
 INSERT INTO public.products (id, name, price) VALUES
