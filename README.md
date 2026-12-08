@@ -42,6 +42,9 @@ TODO CHECKLIST:
 NIST SP 800-63B:
 - [x] passwords between 15 and 64 characters
 - [x] accept all printing ASCII, space character, and Unicode characters
+- [x] Secure transfer
+- [x] rate limiting
+- [x] blocklist
 
 TESTING (Logs/Screenshots)
 - [ ] Testing with sqlmap and OWASP ZAP
